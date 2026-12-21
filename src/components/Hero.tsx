@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Download, Github, Linkedin, Twitter, Mail, Award, Sparkles, Terminal as TerminalIcon } from 'lucide-react';
 import { siteData } from '../data/site';
-import { TerminalHero } from './TerminalHero';
+import { Avatar3D } from './Avatar3D';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -155,9 +155,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
           </div>
 
-          {/* Hero Right Column — Terminal Code Visual */}
+          {/* Hero Right Column — Live 3D Avatar (eyes/head follow mouse) */}
           <div className="lg:col-span-5 w-full">
-            <TerminalHero />
+            <Avatar3D />
           </div>
 
         </div>

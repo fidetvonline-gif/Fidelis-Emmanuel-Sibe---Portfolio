@@ -2,7 +2,7 @@ import React from 'react';
 import { SectionHeading } from './SectionHeading';
 import { GraduationCap, Tv, Cpu, Lightbulb, MapPin, CheckCircle } from 'lucide-react';
 import { siteData } from '../data/site';
-import fidelisAvatar from '../assets/images/fidelis_avatar_postimg.jpg';
+import fidelisAvatar from '../assets/images/fidelis-portrait.jpg';
 
 export const About: React.FC = () => {
   return (
