@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Download, Github, Linkedin, Twitter, Mail, Award, Sparkles, Terminal as TerminalIcon } from 'lucide-react';
+import { ArrowRight, Download, Github, Linkedin, Twitter, Mail, Award, Trophy, Sparkles, Terminal as TerminalIcon } from 'lucide-react';
 import { siteData } from '../data/site';
 import { Avatar3D } from './Avatar3D';
 
@@ -52,14 +52,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           {/* Hero Left Content Column */}
           <div className="lg:col-span-7 space-y-6 text-left">
             
-            {/* Status / Recognition Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-[#BEF264]/30 bg-[#BEF264]/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#BEF264] animate-pulse" />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#BEF264] flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-[#BEF264]" />
-                Winner — Google Build with AI Uyo Challenge
+            {/* Top recognition — Winner, Google Build with AI */}
+            <a href="#achievements" className="inline-flex max-w-full items-center gap-3 rounded-lg border border-[#BEF264]/60 bg-[#BEF264]/10 px-4 py-3 shadow-[0_0_0_1px_rgba(190,242,100,0.15)] transition-colors hover:bg-[#BEF264]/15">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BEF264] text-black">
+                <Trophy className="h-5 w-5" />
               </span>
-            </div>
+              <span className="min-w-0">
+                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#BEF264]">1st Place Winner</span>
+                <span className="block text-sm font-extrabold leading-snug text-white sm:text-base">Google Build with AI Uyo Challenge</span>
+                <span className="block text-xs text-[#AAA]">Winning project: Attendix</span>
+              </span>
+              <Award className="ml-1 hidden h-5 w-5 shrink-0 text-[#BEF264] sm:block" />
+            </a>
 
             {/* Main Headline */}
             <div className="space-y-3">

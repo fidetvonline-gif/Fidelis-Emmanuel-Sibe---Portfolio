@@ -3,7 +3,7 @@ import { Award, Trophy, Sparkles, CheckCircle2, ShieldCheck, Cpu } from 'lucide-
 
 export const Achievements: React.FC = () => {
   return (
-    <section className="py-16 border-b border-[#262626] bg-[#0A0A0A]">
+    <section id="achievements" className="py-14 sm:py-16 border-b border-[#262626] bg-[#0A0A0A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
