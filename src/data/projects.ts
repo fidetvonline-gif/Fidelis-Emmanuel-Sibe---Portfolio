@@ -40,18 +40,18 @@ export interface Project {
   metrics?: { label: string; value: string }[];
 }
 
-import attendixImg from '../assets/images/attendix_mockup_1785714036078.jpg';
-import fidetvImg from '../assets/images/fidetv_mockup_1785714046707.jpg';
-import gsnImg from '../assets/images/gsn_mockup_1785714058460.jpg';
-import fedpolyImg from '../assets/images/fedpoly_mockup_1785714070859.jpg';
-import laptopStoreImg from '../assets/images/laptop_store_mockup_1785720066744.jpg';
-import cryptovestImg from '../assets/images/cryptovest_mockup_1785720080573.jpg';
+import attendixImg from '../assets/screenshots/attendix.png'; // real screenshot of attendix.fidetv.online
+import fidetvImg from '../assets/screenshots/fidetv.png'; // real screenshot of fidetv.online
+import gsnImg from '../assets/screenshots/hireflow.png'; // real screenshot of erecruitment.fedpolyukana.edu.ng
+import fedpolyImg from '../assets/screenshots/fedpoly.png'; // real screenshot of fedpolyukana.edu.ng
+import laptopStoreImg from '../assets/screenshots/laptop-store.png'; // real screenshot of live store
+import cryptovestImg from '../assets/screenshots/cryptovest.png'; // real screenshot of cryptovestpro.digital
 import climaterraImg from '../assets/images/climaterra_mockup_1785720095778.jpg';
-import apiConsoleImg from '../assets/images/api_console_mockup_1785720107632.jpg';
-import phpLoginImg from '../assets/images/php_login_mockup_1785720119846.jpg';
-import codextremeIctImg from '../assets/images/codextreme_ict_mockup_1785720132886.jpg';
-import spicycircleImg from '../assets/images/spicycircle_mockup_1785720146222.jpg';
-import codextremeAcademyImg from '../assets/images/codextreme_academy_mockup_1785720160365.jpg';
+import apiConsoleImg from '../assets/screenshots/api-console.png'; // real screenshot of live API console
+import phpLoginImg from '../assets/screenshots/php-login.png'; // real screenshot of live PHP login app
+import codextremeIctImg from '../assets/screenshots/codextreme-ict.png'; // real screenshot of codextremeict.vercel.app
+import spicycircleImg from '../assets/screenshots/spicycircle.png'; // real screenshot of spicycircle.fidetv.online
+import codextremeAcademyImg from '../assets/screenshots/codextreme-academy.png'; // real screenshot of codextreme-zeta.vercel.app
 
 export const projectsData: Project[] = [
   {
