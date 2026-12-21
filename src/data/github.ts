@@ -37,8 +37,8 @@ export const githubProfileData = {
       topics: ["webauthn", "biometrics", "gemini-ai", "supabase", "react"]
     },
     {
-      name: "Federal-Polytechnic-Ukana-Portal",
-      description: "Official Website & Academic Portal System for Federal Polytechnic Ukana.",
+      name: "Federal-Polytechnic-Ukana-Website",
+      description: "Official website for Federal Polytechnic Ukana.",
       language: "TypeScript",
       languageColor: "#3178c6",
       stars: 14,
@@ -46,7 +46,7 @@ export const githubProfileData = {
       url: "https://github.com/fidetvonline-gif/Federal-Polytechnic-Ukana-Portal",
       homepage: "https://fedpolyukana.edu.ng/",
       updatedAt: "2026-08-01",
-      topics: ["academic-portal", "react", "student-services", "typescript"]
+      topics: ["institutional-website", "react", "typescript"]
     },
     {
       name: "Fidetvmedia-",

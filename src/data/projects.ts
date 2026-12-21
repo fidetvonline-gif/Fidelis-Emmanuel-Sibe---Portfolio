@@ -119,52 +119,52 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    slug: "fedpoly-ukana-portal",
+    slug: "fedpoly-ukana-website",
     number: "02",
-    title: "Federal Polytechnic Ukana Website & Academic Portal",
-    category: "Institutional Website & Academic Portal",
-    shortDescription: "Official Website & Integrated Portal System for Federal Polytechnic Ukana, featuring institutional information, academic programs, and student service portals.",
-    problem: "Polytechnic students, prospective applicants, and staff needed a modern official website and integrated portal for admissions, course registrations, departmental notices, and result processing.",
-    solution: "Engineered an integrated website and portal system unifying institutional information, course registration, lecturer grading tools, tuition payment verification displays, administrative bulletins, and student profile dashboards.",
+    title: "Federal Polytechnic Ukana Website",
+    category: "Institutional Website",
+    shortDescription: "Official website for Federal Polytechnic Ukana, featuring institutional information, academic programs, admissions guidance, and campus news.",
+    problem: "Polytechnic students, prospective applicants, and staff needed a modern official website for institutional information, admissions guidance, academic programs, and departmental notices.",
+    solution: "Built the official institutional website presenting programs, admissions information, administrative bulletins, and campus updates in a clear, responsive layout.",
     technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS", "Vercel"],
-    outcome: "Built the official website and institutional portal modernizing academic administration and digital presence for Federal Polytechnic Ukana.",
+    outcome: "Built the official website, modernizing the digital presence of Federal Polytechnic Ukana.",
     image: fedpolyImg,
     liveUrl: "https://fedpolyukana.edu.ng/",
     githubUrl: "https://github.com/fidetvonline-gif/Federal-Polytechnic-Ukana-Portal",
     featured: true,
     context: "Developed as an institutional software initiative combining Computer Science HND technical expertise with direct campus experience.",
     architecture: [
-      { step: 1, label: "Student & Staff Sign-In", description: "Matriculation number and staff ID security verification.", iconName: "Lock" },
-      { step: 2, label: "Academic Hub", description: "Course selection, semester unit calculation, and prerequisite validation.", iconName: "BookOpen" },
-      { step: 3, label: "Lecturer Grading Tools", description: "Secure grade entry portal with automated GPA and CGPA calculations.", iconName: "FileCheck" },
+      { step: 1, label: "Institutional Information", description: "Clear presentation of the polytechnic, its leadership, and campus life.", iconName: "Lock" },
+      { step: 2, label: "Academic Programs", description: "Schools, departments, and program information for prospective students.", iconName: "BookOpen" },
+      { step: 3, label: "Admissions Guidance", description: "Entry requirements and application guidance for prospective applicants.", iconName: "FileCheck" },
       { step: 4, label: "Administrative Noticeboard", description: "Real-time bulletin for departmental updates and examination schedules.", iconName: "Bell" }
     ],
     technicalDecisions: [
       {
-        title: "Modular Dashboard Component Model",
-        choice: "Reusable component architecture for academic modules",
-        rationale: "Allows quick addition of future services such as transcript requests and hostel reservations without breaking core navigation."
+        title: "Modular Page Component Model",
+        choice: "Reusable component architecture for institutional pages",
+        rationale: "Allows quick addition of future pages and announcements without breaking core navigation."
       },
       {
-        title: "Role-Based Portal Access",
-        choice: "Strict permission guards for Student, Lecturer, and Admin roles",
-        rationale: "Guarantees student records and grade entries are accessible only to verified academic staff."
+        title: "Clear Information Architecture",
+        choice: "Structured navigation for students, applicants, and staff",
+        rationale: "Helps every visitor quickly find admissions, program, and notice information."
       }
     ],
     constraintsAndTradeoffs: [
       {
         topic: "Legacy Institutional Records",
         constraint: "Historical polytechnic archives were offline or non-standardized.",
-        tradeoff: "Built strict schema adapters to convert legacy CSV exports into relational database schemas seamlessly."
+        tradeoff: "Organized legacy institutional content into structured, maintainable page data."
       }
     ],
     lessonsLearned: [
-      "Academic workflows demand strict validation to prevent course credit calculation errors.",
+      "Institutional content demands accuracy, because applicants act on what the website publishes.",
       "Building software for your own institution yields deep insight into actual user friction points."
     ],
     metrics: [
       { label: "Target Audience", value: "Students & Faculty" },
-      { label: "Portal Roles", value: "Student, Staff, Admin" },
+      { label: "Audience", value: "Students, Applicants, Staff" },
       { label: "Platform Status", value: "Live Production" }
     ]
   },
