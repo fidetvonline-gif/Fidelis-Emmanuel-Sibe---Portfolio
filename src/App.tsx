@@ -71,25 +71,25 @@ export default function App() {
         {/* 1. Hero Section */}
         <Hero onOpenResume={() => setResumeModalOpen(true)} />
 
-        {/* 2. About Section */}
+        {/* 2. Winner — Google Build with AI (front/top prominence) */}
+        <Achievements />
+
+        {/* 3. About Section */}
         <About />
 
-        {/* 3. Technical Skills Section */}
+        {/* 4. Technical Skills Section */}
         <SkillsGrid />
 
-        {/* 4. Featured Projects Section */}
+        {/* 5. Featured Projects Section */}
         <ProjectGrid
           onOpenCaseStudy={handleOpenCaseStudy}
           onOpenLiveDemo={handleOpenLiveDemo}
         />
 
-        {/* 5. Interactive Demo Lab */}
+        {/* 6. Interactive Demo Lab */}
         <div id="interactive-demos">
           <InteractiveDemos />
         </div>
-
-        {/* 6. Credibility & Hackathon Achievements */}
-        <Achievements />
 
         {/* 7. Open Source & Building in Public */}
         <OpenSource />
