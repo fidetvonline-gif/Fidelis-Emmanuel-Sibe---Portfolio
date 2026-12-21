@@ -225,7 +225,7 @@ export const InteractiveDemos: React.FC = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-8 relative aspect-video rounded overflow-hidden bg-[#0A0A0A] border border-[#262626] group">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent flex flex-col justify-between p-6">
+                <div className="absolute inset-0 bg-black/35 flex flex-col justify-between p-6">
                   <div className="flex items-center justify-between">
                     <span className="px-2.5 py-1 rounded bg-[#FF5F56] text-black font-mono text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-black animate-pulse" />

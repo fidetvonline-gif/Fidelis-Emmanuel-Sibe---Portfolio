@@ -42,9 +42,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   }, [displayedText, isDeleting, currentRoleIndex]);
 
   return (
-    <section className="relative pt-24 sm:pt-32 pb-16 lg:pb-24 overflow-hidden border-b border-[#262626] bg-gradient-to-br from-[#0D0D0D] via-[#0A0A0A] to-[#050505]">
+    <section className="relative pt-24 sm:pt-32 pb-16 lg:pb-24 overflow-hidden border-b border-[#262626] bg-[#0A0A0A]">
       {/* Editorial Grid Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#26262615_1px,transparent_1px),linear-gradient(to_bottom,#26262615_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#26262615_1px,transparent_1px),linear-gradient(to_bottom,#26262615_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -155,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
           </div>
 
-          {/* Hero Right Column — Live 3D Avatar (eyes/head follow mouse) */}
+          {/* Hero Right Column — Fidelis portrait with gentle mouse parallax */}
           <div className="lg:col-span-5 w-full">
             <Avatar3D />
           </div>

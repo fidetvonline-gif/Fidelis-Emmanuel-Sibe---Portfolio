@@ -2,10 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import portrait from '../assets/images/fidelis-portrait.jpg';
 
 /**
- * Live 3D avatar: the portrait card tilts in perspective and the
- * head/eyes layer parallaxes toward the mouse anywhere in the hero,
- * smoothed with requestAnimationFrame lerp so the gaze follows
- * the cursor. Falls back to a gentle idle sway on touch devices
+ * Fidelis portrait hero: his real picture is the main visual,
+ * with a gentle mouse-parallax tilt smoothed with
+ * requestAnimationFrame lerp. Falls back to a gentle idle sway on touch devices
  * and respects prefers-reduced-motion.
  */
 export const Avatar3D: React.FC = () => {
@@ -41,12 +40,12 @@ export const Avatar3D: React.FC = () => {
 
       if (cardRef.current) {
         cardRef.current.style.transform =
-          `rotateY(${(cx * 16).toFixed(2)}deg) rotateX(${(-cy * 12).toFixed(2)}deg) translateZ(0)`;
+          `rotateY(${(cx * 7).toFixed(2)}deg) rotateX(${(-cy * 5).toFixed(2)}deg) translateZ(0)`;
       }
       if (imgRef.current) {
         // Head/eyes layer shifts toward cursor = gaze-follow feel
         imgRef.current.style.transform =
-          `scale(1.18) translate(${(cx * 14).toFixed(1)}px, ${(cy * 10).toFixed(1)}px)`;
+          `scale(1.04) translate(${(cx * 6).toFixed(1)}px, ${(cy * 4).toFixed(1)}px)`;
       }
       if (glowRef.current) {
         glowRef.current.style.transform = `translate(${(cx * 30).toFixed(1)}px, ${(cy * 22).toFixed(1)}px)`;
@@ -86,18 +85,18 @@ export const Avatar3D: React.FC = () => {
           <img
             ref={imgRef}
             src={portrait}
-            alt="Fidelis Emmanuel Sibe — 3D avatar portrait that follows your mouse"
+            alt="Fidelis Emmanuel Sibe"
             className="h-full w-full object-cover object-top will-change-transform"
             loading="eager"
             referrerPolicy="no-referrer"
             onError={(e) => { (e.currentTarget as HTMLImageElement).src = 'https://i.postimg.cc/q0f9bsXk/In-Shot-20260803-010951443.jpg'; }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-black/25 pointer-events-none" />
           <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between" style={{ transform: 'translateZ(50px)' }}>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#BEF264]">Live 3D Avatar</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#BEF264]">Software Engineer</p>
               <p className="text-white font-bold text-lg leading-tight">Fidelis Emmanuel Sibe</p>
-              <p className="text-[#AAA] text-xs">Move your mouse — I follow you 👀</p>
+              <p className="text-[#AAA] text-xs">Full-Stack Web Developer · AI Product Builder</p>
             </div>
             <span className="flex items-center gap-1.5 rounded-full border border-[#BEF264]/40 bg-black/60 px-2.5 py-1 font-mono text-[10px] text-[#BEF264]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#BEF264] animate-pulse" /> ONLINE

@@ -22,7 +22,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] filter grayscale group-hover:grayscale-0"
           />
           
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-0 bg-black/20" />
 
           {/* Project Number Badge */}
           <div className="absolute top-4 left-4 font-mono text-[10px] font-bold text-[#BEF264] bg-[#0A0A0A] border border-[#262626] px-2.5 py-1 rounded uppercase tracking-wider">

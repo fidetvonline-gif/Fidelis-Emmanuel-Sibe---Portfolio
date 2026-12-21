@@ -64,7 +64,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({ nodes,
                 onClick={() => setActiveStep(node.step)}
                 className={`w-full p-4 rounded-xl border flex flex-col items-center text-center gap-2.5 transition-all ${
                   isActive
-                    ? 'bg-gradient-to-b from-emerald-950 to-slate-900 border-emerald-500 shadow-lg shadow-emerald-500/10 ring-1 ring-emerald-500/50 scale-[1.02]'
+                    ? 'bg-[#0C1A12] border-emerald-500 shadow-lg shadow-emerald-500/10 ring-1 ring-emerald-500/50 scale-[1.02]'
                     : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
                 }`}
               >
