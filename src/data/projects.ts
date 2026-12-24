@@ -46,7 +46,11 @@ import fidetvImg from '../assets/screenshots/fidetv.png'; // real screenshot of 
 import gsnImg from '../assets/screenshots/hireflow.png'; // real screenshot of erecruitment.fedpolyukana.edu.ng
 import fedpolyImg from '../assets/screenshots/fedpoly.png'; // real screenshot of fedpolyukana.edu.ng
 import laptopStoreImg from '../assets/screenshots/laptop-store.png'; // real screenshot of live store
-const climaterraImg = 'https://opengraph.githubassets.com/1/fidetvonline-gif/-Climaterra-Nexus-Ltd-';
+import { liveScreenshotUrl } from '../utils/liveScreenshot';
+// Curated cards without a local screenshot use a real screenshot of the
+// live website (never the GitHub repository card).
+const climaterraImg = liveScreenshotUrl('https://www.climaterranexus.org');
+const godsPalaceImg = liveScreenshotUrl('https://godspalaceevangelicalministryworldwide.org');
 import apiConsoleImg from '../assets/screenshots/api-console.png'; // real screenshot of live API console
 import phpLoginImg from '../assets/screenshots/php-login.png'; // real screenshot of live PHP login app
 import codextremeIctImg from '../assets/screenshots/codextreme-ict.png'; // real screenshot of codextremeict.vercel.app
@@ -127,7 +131,7 @@ export const projectsData: Project[] = [
     solution: "Built the full website with a live Facebook broadcast feed (newest videos first, charity posts auto-pulled onto the Charity page), leadership profiles, giving with WhatsApp support, and a downloadable Android app.",
     technologies: ["React", "TypeScript", "Vercel Functions", "Facebook Sync", "Tailwind CSS", "Android App"],
     outcome: "Live in production at godspalaceevangelicalministryworldwide.org — new Facebook posts land on the site automatically within minutes.",
-    image: "https://opengraph.githubassets.com/1/fidetvonline-gif/God-s-Palace-Evangelical-Ministry-Worldwide",
+    image: godsPalaceImg,
     liveUrl: "https://godspalaceevangelicalministryworldwide.org",
     githubUrl: "https://github.com/fidetvonline-gif/God-s-Palace-Evangelical-Ministry-Worldwide",
     featured: true,
