@@ -4,7 +4,7 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { SkillsGrid } from './components/SkillsGrid';
 import { ProjectGrid } from './components/ProjectGrid';
-import { InteractiveDemos } from './components/InteractiveDemos';
+import { Services } from './components/Services';
 import { Achievements } from './components/Achievements';
 import { OpenSource } from './components/OpenSource';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
@@ -51,7 +51,7 @@ export default function App() {
   };
 
   const handleOpenLiveDemo = (project: Project) => {
-    const el = document.getElementById('interactive-demos');
+    const el = document.getElementById('opensource');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -77,8 +77,8 @@ export default function App() {
         {/* 3. About Section */}
         <About />
 
-        {/* 4. Technical Skills Section */}
-        <SkillsGrid />
+        {/* 4. Services */}
+        <Services />
 
         {/* 5. Featured Projects Section */}
         <ProjectGrid
@@ -86,12 +86,10 @@ export default function App() {
           onOpenLiveDemo={handleOpenLiveDemo}
         />
 
-        {/* 6. Interactive Demo Lab */}
-        <div id="interactive-demos">
-          <InteractiveDemos />
-        </div>
+        {/* 6. Technical Skills Section */}
+        <SkillsGrid />
 
-        {/* 7. Open Source & Building in Public */}
+        {/* 7. Latest from GitHub — auto-updated */}
         <OpenSource />
 
         {/* 8. Experience Timeline */}
