@@ -1,241 +1,186 @@
 import React, { useState } from 'react';
 import { SectionHeading } from './SectionHeading';
 import { useGithubRepos } from '../hooks/useGithubRepos';
-import { Github, Star, GitFork, ExternalLink, Code2, RefreshCw, CheckCircle2, Search, Globe } from 'lucide-react';
+import { Github, Star, GitFork, ExternalLink, RefreshCw, Search, Globe, AlertCircle } from 'lucide-react';
+
+function timeAgo(iso: string): string {
+  const then = +new Date(iso);
+  if (!then) return '';
+  const days = Math.floor((Date.now() - then) / 86400000);
+  if (days <= 0) return 'pushed today';
+  if (days === 1) return 'pushed yesterday';
+  if (days < 30) return `pushed ${days} days ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `pushed ${months} mo ago`;
+  return `pushed ${Math.floor(months / 12)} yr ago`;
+}
+
+const PAGE = 12;
 
 export const OpenSource: React.FC = () => {
-  const {
-    username,
-    profileUrl,
-    publicReposCount,
-    followersCount,
-    repos,
-    primaryLanguages,
-    loading,
-    lastSynced,
-    refresh
-  } = useGithubRepos('fidetvonline-gif');
-
+  const { username, profileUrl, publicReposCount, followersCount, repos, primaryLanguages, loading, error, lastSynced, refresh } =
+    useGithubRepos('fidetvonline-gif');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
 
-  const filteredRepos = repos.filter((r) =>
-    r.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (r.description && r.description.toLowerCase().includes(searchQuery.toLowerCase())) ||
-    (r.language && r.language.toLowerCase().includes(searchQuery.toLowerCase())) ||
-    (r.topics && r.topics.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())))
+  const filtered = repos.filter((r) =>
+    [r.name, r.description, r.language || '', ...r.topics].join(' ').toLowerCase().includes(searchQuery.toLowerCase()),
   );
+  const visible = showAll || searchQuery ? filtered : filtered.slice(0, PAGE);
 
   return (
     <section id="opensource" className="py-20 border-b border-[#262626] bg-[#0A0A0A] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         <SectionHeading
-          number="04"
-          badge="Live GitHub Repositories"
-          title="Building in Public."
-          subtitle="Real-time synchronized public repositories from GitHub. Any project uploaded to GitHub appears here instantly."
+          number="06"
+          badge="Latest from GitHub"
+          title="Building in public — auto-updated."
+          subtitle="This section syncs live from GitHub, newest push first. Whatever I push to GitHub appears here automatically, with its live link."
         />
 
-        {/* Live Sync Banner & Header */}
-        <div className="p-6 sm:p-8 rounded bg-[#0F0F0F] border border-[#262626] mb-8 space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            
-            <div className="md:col-span-6 space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded bg-[#0A0A0A] border border-[#262626] text-white">
-                  <Github className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white font-sans flex items-center gap-2">
-                    @{username}
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#BEF264]/10 border border-[#BEF264]/30 text-[#BEF264] text-[10px] font-mono font-bold uppercase tracking-wider">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#BEF264] animate-pulse" />
-                      Live Sync Active
-                    </span>
-                  </h3>
-                  <div className="flex items-center gap-3 text-xs font-mono text-[#888] pt-1">
-                    <span>{publicReposCount} Public Repositories</span>
-                    <span>•</span>
-                    <span>{followersCount} Followers</span>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-sm text-[#AAA] font-sans">
-                Directly connected to the GitHub API (`api.github.com`). Newly pushed repositories and changes trigger immediate portfolio updates.
-              </p>
-            </div>
-
-            {/* Language Breakdown */}
-            <div className="md:col-span-6 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#888]">Language Ratios (Live Calculated):</span>
-                <button
-                  onClick={() => refresh()}
-                  disabled={loading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#0A0A0A] border border-[#262626] hover:border-[#BEF264] text-xs font-mono text-white hover:text-[#BEF264] transition-all disabled:opacity-50"
-                  title="Click to sync latest GitHub repositories now"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 text-[#BEF264] ${loading ? 'animate-spin' : ''}`} />
-                  <span>{loading ? 'Syncing...' : 'Sync Now'}</span>
-                </button>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="h-2 w-full bg-[#0A0A0A] rounded overflow-hidden flex border border-[#262626]">
-                {primaryLanguages.map((lang, idx) => (
-                  <div
-                    key={idx}
-                    style={{ width: `${lang.percentage}%`, backgroundColor: lang.color }}
-                    title={`${lang.name}: ${lang.percentage}%`}
-                  />
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-                {primaryLanguages.map((lang, idx) => (
-                  <div key={idx} className="flex items-center gap-1.5 text-[#AAA]">
-                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: lang.color }} />
-                    <span>{lang.name} ({lang.percentage}%)</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Sync Time & Search bar */}
-          <div className="pt-4 border-t border-[#262626] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-xs font-mono text-[#888] flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#BEF264]" />
-              <span>
-                {lastSynced
-                  ? `Last synced with GitHub at ${lastSynced.toLocaleTimeString()}`
-                  : 'Connected to GitHub REST API'}
-              </span>
-            </div>
-
-            {/* Filter Search Input */}
-            <div className="relative w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 text-[#888] absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search repos, languages, tech..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 rounded bg-[#0A0A0A] border border-[#262626] text-xs text-white placeholder-[#666] focus:outline-none focus:border-[#BEF264] font-mono transition-colors"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Repositories Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredRepos.map((repo, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded bg-[#0F0F0F] border border-[#262626] hover:border-[#BEF264]/60 transition-all space-y-4 flex flex-col justify-between group"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <a
-                    href={repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-white font-mono hover:text-[#BEF264] transition-colors flex items-center gap-2 text-base leading-snug"
-                  >
-                    <Code2 className="w-4 h-4 text-[#BEF264] shrink-0" />
-                    <span>{repo.name}</span>
-                  </a>
-
-                  <div className="flex items-center gap-3 text-xs font-mono text-[#888] shrink-0">
-                    <span className="flex items-center gap-1" title="Stars">
-                      <Star className="w-3.5 h-3.5 text-[#BEF264]" />
-                      {repo.stars}
-                    </span>
-                    <span className="flex items-center gap-1" title="Forks">
-                      <GitFork className="w-3.5 h-3.5 text-[#666]" />
-                      {repo.forks}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-[#AAA] leading-relaxed font-sans">
-                  {repo.description}
+        <div className="mb-8 rounded border border-[#262626] bg-[#0F0F0F] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded border border-[#262626] bg-[#0A0A0A] p-3 text-white"><Github className="h-6 w-6" /></div>
+              <div>
+                <h3 className="flex flex-wrap items-center gap-2 text-xl font-bold text-white">
+                  @{username}
+                  <span className="inline-flex items-center gap-1 rounded border border-[#BEF264]/30 bg-[#BEF264]/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#BEF264]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#BEF264]" />
+                    {loading && repos.length === 0 ? 'Syncing…' : error ? 'Sync paused' : 'Live sync'}
+                  </span>
+                </h3>
+                <p className="pt-1 font-mono text-xs text-[#888]">
+                  {publicReposCount !== null ? `${publicReposCount} public repositories` : 'Counting repositories…'}
+                  {followersCount !== null ? ` • ${followersCount} followers` : ''}
+                  {lastSynced ? ` • synced ${lastSynced.toLocaleTimeString()}` : ''}
                 </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {repo.topics.map((t, i) => (
-                    <span key={i} className="px-2 py-0.5 rounded bg-[#0A0A0A] border border-[#262626] text-[10px] font-mono text-[#888]">
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-[#262626] flex items-center justify-between text-xs font-mono">
-                <div className="flex items-center gap-2 text-[#888]">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: repo.languageColor }} />
-                  <span>{repo.language}</span>
-                  <span className="text-[10px] text-[#666]">({repo.updatedAt})</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  {repo.homepage && (
-                    <a
-                      href={repo.homepage.startsWith('http') ? repo.homepage : `https://${repo.homepage}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#BEF264] hover:underline flex items-center gap-1 uppercase text-[10px] tracking-wider font-bold"
-                    >
-                      <Globe className="w-3 h-3" />
-                      <span>Live Site</span>
-                    </a>
-                  )}
-
-                  <a
-                    href={repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#AAA] hover:text-white flex items-center gap-1 transition-colors uppercase text-[10px] tracking-wider"
-                  >
-                    <span>View Code</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
               </div>
             </div>
-          ))}
+            <button onClick={() => refresh()} disabled={loading} className="inline-flex min-h-11 items-center gap-2 rounded border border-[#262626] bg-[#0A0A0A] px-4 font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#BEF264] hover:text-[#BEF264] disabled:opacity-50">
+              <RefreshCw className={`h-4 w-4 text-[#BEF264] ${loading ? 'animate-spin' : ''}`} />
+              {loading ? 'Syncing…' : 'Refresh'}
+            </button>
+          </div>
+
+          {primaryLanguages.length > 0 && (
+            <div className="mt-6">
+              <div className="flex h-2 w-full overflow-hidden rounded border border-[#262626] bg-[#0A0A0A]">
+                {primaryLanguages.map((l) => (
+                  <div key={l.name} style={{ width: `${l.percentage}%`, backgroundColor: l.color }} title={`${l.name}: ${l.percentage}%`} />
+                ))}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-3 font-mono text-xs text-[#AAA]">
+                {primaryLanguages.map((l) => (
+                  <span key={l.name} className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: l.color }} />{l.name} ({l.percentage}%)
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="relative mt-6 w-full sm:w-80">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#888]" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects, languages…"
+              aria-label="Search GitHub projects"
+              className="min-h-11 w-full rounded border border-[#262626] bg-[#0A0A0A] pl-10 pr-3 font-mono text-sm text-white placeholder-[#666] outline-none transition-colors focus:border-[#BEF264]"
+            />
+          </div>
         </div>
 
-        {filteredRepos.length === 0 && (
-          <div className="text-center py-12 rounded bg-[#0F0F0F] border border-[#262626] text-[#888] font-mono text-sm">
-            No repositories found matching "{searchQuery}".
+        {error && repos.length === 0 && (
+          <div className="mb-8 flex flex-wrap items-center gap-3 rounded border border-amber-500/40 bg-amber-500/10 p-5 text-sm text-amber-200">
+            <AlertCircle className="h-5 w-5 shrink-0" />
+            <span className="flex-1">{error}</span>
+            <button onClick={() => refresh()} className="min-h-11 rounded bg-[#BEF264] px-4 font-mono text-xs font-extrabold uppercase tracking-wider text-black">Try again</button>
           </div>
         )}
 
-        {/* GitHub CTA */}
-        <div className="mt-10 text-center flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded bg-[#0F0F0F] border border-[#262626] text-white font-mono text-xs uppercase tracking-wider font-bold hover:border-[#BEF264] hover:text-[#BEF264] transition-all"
-          >
-            <Github className="w-4 h-4 text-[#BEF264]" />
-            <span>View Profile @{username} on GitHub →</span>
+        {loading && repos.length === 0 ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" aria-label="Loading latest GitHub projects">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="animate-pulse rounded border border-[#262626] bg-[#0F0F0F] p-5">
+                <div className="aspect-[2/1] rounded bg-[#1A1A1A]" />
+                <div className="mt-4 h-4 w-2/3 rounded bg-[#1A1A1A]" />
+                <div className="mt-2 h-3 w-full rounded bg-[#161616]" />
+                <div className="mt-2 h-3 w-1/2 rounded bg-[#161616]" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visible.map((repo) => (
+              <article key={repo.name} className="group flex flex-col overflow-hidden rounded border border-[#262626] bg-[#0F0F0F] transition-colors hover:border-[#BEF264]/60">
+                <a href={repo.homepage || repo.url} target="_blank" rel="noopener noreferrer" className="block aspect-[2/1] overflow-hidden bg-[#0A0A0A]" aria-label={`Open ${repo.name}`}>
+                  <img
+                    src={`https://opengraph.githubassets.com/1/${username}/${repo.name}`}
+                    alt={`${repo.name} preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                  />
+                </a>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-2">
+                    <a href={repo.url} target="_blank" rel="noopener noreferrer" className="break-words font-mono text-base font-bold leading-snug text-white transition-colors hover:text-[#BEF264]">
+                      {repo.name}
+                    </a>
+                    <span className="flex shrink-0 items-center gap-3 font-mono text-xs text-[#888]">
+                      <span className="flex items-center gap-1" title="Stars"><Star className="h-3.5 w-3.5 text-[#BEF264]" />{repo.stars}</span>
+                      <span className="flex items-center gap-1" title="Forks"><GitFork className="h-3.5 w-3.5" />{repo.forks}</span>
+                    </span>
+                  </div>
+                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#AAA]">{repo.description}</p>
+                  {repo.topics.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {repo.topics.slice(0, 4).map((t) => (
+                        <span key={t} className="rounded border border-[#262626] bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] text-[#888]">#{t}</span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#262626] pt-3 font-mono text-xs text-[#888]">
+                    {repo.language && (
+                      <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: repo.languageColor }} />{repo.language}</span>
+                    )}
+                    <span className="text-[#666]">{timeAgo(repo.pushedAt)}</span>
+                  </div>
+                  <div className="mt-3 flex gap-2">
+                    {repo.homepage && (
+                      <a href={repo.homepage} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded bg-[#BEF264] px-3 font-mono text-[11px] font-extrabold uppercase tracking-wider text-black transition-colors hover:bg-[#d4fc79]">
+                        <Globe className="h-3.5 w-3.5" /> Live site
+                      </a>
+                    )}
+                    <a href={repo.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded border border-[#262626] px-3 font-mono text-[11px] font-bold uppercase tracking-wider text-[#CCC] transition-colors hover:border-[#BEF264]/60 hover:text-white">
+                      <Github className="h-3.5 w-3.5" /> Code <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {!loading && filtered.length === 0 && repos.length > 0 && (
+          <div className="rounded border border-[#262626] bg-[#0F0F0F] py-12 text-center font-mono text-sm text-[#888]">
+            No projects match “{searchQuery}”.
+          </div>
+        )}
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          {!showAll && !searchQuery && filtered.length > PAGE && (
+            <button onClick={() => setShowAll(true)} className="inline-flex min-h-11 items-center rounded bg-[#BEF264] px-6 font-mono text-xs font-extrabold uppercase tracking-wider text-black transition-colors hover:bg-[#d4fc79]">
+              Show all {filtered.length} projects
+            </button>
+          )}
+          <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded border border-[#262626] bg-[#0F0F0F] px-6 font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-[#BEF264] hover:text-[#BEF264]">
+            <Github className="h-4 w-4 text-[#BEF264]" /> View @{username} on GitHub
           </a>
-
-          <button
-            onClick={() => refresh()}
-            disabled={loading}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded bg-[#BEF264] text-black font-mono text-xs uppercase tracking-wider font-bold hover:bg-[#a8e045] transition-all disabled:opacity-50"
-          >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span>Check For New Uploads Now</span>
-          </button>
         </div>
-
       </div>
     </section>
   );

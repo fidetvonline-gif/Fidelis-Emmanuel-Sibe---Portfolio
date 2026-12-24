@@ -198,7 +198,7 @@ export const ContactForm: React.FC = () => {
                   <div>
                     <span className="text-[10px] font-mono uppercase text-[#666] block">Response Expectation</span>
                     <span className="text-xs text-[#AAA] font-sans">
-                      Form submissions are delivered to fidelissibe@gmail.com instantly.
+                      Form submissions are sent to fidelissibe@gmail.com — I reply as soon as I can.
                     </span>
                   </div>
                 </div>

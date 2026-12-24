@@ -22,7 +22,7 @@ export const ExperienceTimeline: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
-          number="05"
+          number="07"
           badge="Professional Path"
           title="Engineering & entrepreneurial experience."
           subtitle="Verified timeline spanning software development, digital media founder initiatives, and computer science education."

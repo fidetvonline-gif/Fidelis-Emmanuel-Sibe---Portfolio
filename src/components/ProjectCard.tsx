@@ -19,6 +19,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
             src={project.image}
             alt={`${project.title} - ${project.category}`}
             referrerPolicy="no-referrer"
+            loading="lazy"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] filter grayscale group-hover:grayscale-0"
           />
           
@@ -90,7 +91,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
         {/* Case Study Button */}
         <button
           onClick={() => onOpenCaseStudy(project)}
-          className="px-4 py-2 rounded bg-[#BEF264] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors hover:bg-[#d4fc79]"
+          className="inline-flex min-h-11 items-center px-4 py-2 rounded bg-[#BEF264] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors hover:bg-[#d4fc79]"
         >
           <BookOpen className="w-3.5 h-3.5 text-black" />
           <span>Case Study</span>
@@ -103,7 +104,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#AAA] hover:text-[#BEF264] flex items-center gap-1 text-xs uppercase tracking-wider transition-colors"
+              className="inline-flex min-h-11 items-center px-2 text-[#AAA] hover:text-[#BEF264] gap-1 text-xs uppercase tracking-wider transition-colors"
             >
               <span>Live Site</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -123,7 +124,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#888] hover:text-white transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-[#888] hover:text-white transition-colors"
               aria-label="GitHub Repo"
             >
               <Github className="w-4 h-4" />

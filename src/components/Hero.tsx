@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Download, Github, Linkedin, Twitter, Mail, Award, Trophy, Sparkles, Terminal as TerminalIcon } from 'lucide-react';
+import { ArrowRight, Download, Github, Linkedin, Twitter, Mail, Award, Trophy, MessageCircle } from 'lucide-react';
 import { siteData } from '../data/site';
 import { Avatar3D } from './Avatar3D';
 
@@ -107,6 +107,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <span>Let's Talk</span>
               </a>
 
+              <a
+                href={`https://wa.me/234${siteData.whatsapp.replace(/^0/, '')}?text=${encodeURIComponent('Hello Fidelis, I need a website/app. Can we talk?')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3.5 rounded bg-[#BEF264] text-black font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-[#d4fc79] transition-all"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Me</span>
+              </a>
+
               <button
                 onClick={onOpenResume}
                 className="px-5 py-3.5 rounded border border-[#262626] text-[#AAA] font-mono text-xs uppercase tracking-wider flex items-center gap-2 hover:text-white hover:border-[#666] transition-all"
@@ -124,7 +134,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   href={siteData.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
                   aria-label="GitHub Profile"
                 >
                   <Github className="w-4 h-4" />
@@ -133,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   href={siteData.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-4 h-4" />
@@ -142,14 +152,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   href={siteData.twitterUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
                   aria-label="Twitter X Profile"
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
                 <a
                   href={`mailto:${siteData.email}`}
-                  className="p-2 rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border border-[#262626] bg-[#0F0F0F] text-[#AAA] hover:text-[#BEF264] hover:border-[#BEF264]/40 transition-colors"
                   aria-label="Email Contact"
                 >
                   <Mail className="w-4 h-4" />

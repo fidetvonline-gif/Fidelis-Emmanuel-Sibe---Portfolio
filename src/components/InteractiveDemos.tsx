@@ -8,11 +8,11 @@ export const InteractiveDemos: React.FC = () => {
   const [scanning, setScanning] = useState(false);
   const [attendeeName, setAttendeeName] = useState('Emeka Okon (REG-2026-402)');
   const [attendanceLogs, setAttendanceLogs] = useState([
-    { id: 1, name: 'Grace Bassey (REG-2026-104)', time: '09:02 AM', status: 'VERIFIED_BIOMETRIC', hash: 'f8a9...c32d' },
-    { id: 2, name: 'Anietie Udoh (REG-2026-088)', time: '09:05 AM', status: 'VERIFIED_BIOMETRIC', hash: 'b1e4...8f90' }
+    { id: 1, name: 'Sample Student A', time: '09:02 AM', status: 'VERIFIED_BIOMETRIC', hash: 'f8a9...c32d' },
+    { id: 2, name: 'Sample Student B', time: '09:05 AM', status: 'VERIFIED_BIOMETRIC', hash: 'b1e4...8f90' }
   ]);
   const [aiInsight, setAiInsight] = useState<string | null>(
-    'Gemini Insight: Attendance rate is 94% for CSC 401 lecture. Zero proxy anomalies detected via hardware WebAuthn signatures.'
+    'Sample insight: attendance summaries and proxy-anomaly flags generated from WebAuthn check-in records.'
   );
 
   const simulateBiometricScan = () => {
