@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { SectionHeading } from './SectionHeading';
 import { useGithubRepos } from '../hooks/useGithubRepos';
+import { LivePreview } from './LivePreview';
+import { liveScreenshotUrl } from '../utils/liveScreenshot';
 import { Github, Star, GitFork, ExternalLink, RefreshCw, Search, Globe, AlertCircle } from 'lucide-react';
 
 function timeAgo(iso: string): string {
@@ -35,7 +37,7 @@ export const OpenSource: React.FC = () => {
           number="06"
           badge="Latest from GitHub"
           title="Building in public — auto-updated."
-          subtitle="This section syncs live from GitHub, newest push first. Whatever I push to GitHub appears here automatically, with its live link."
+          subtitle="This section syncs live from GitHub, newest push first. Whatever I push to GitHub appears here automatically, with a screenshot of its live website and its live link."
         />
 
         <div className="mb-8 rounded border border-[#262626] bg-[#0F0F0F] p-6 sm:p-8">
@@ -116,14 +118,22 @@ export const OpenSource: React.FC = () => {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((repo) => (
               <article key={repo.name} className="group flex flex-col overflow-hidden rounded border border-[#262626] bg-[#0F0F0F] transition-colors hover:border-[#BEF264]/60">
-                <a href={repo.homepage || repo.url} target="_blank" rel="noopener noreferrer" className="block aspect-[2/1] overflow-hidden bg-[#0A0A0A]" aria-label={`Open ${repo.name}`}>
-                  <img
-                    src={`https://opengraph.githubassets.com/1/${username}/${repo.name}`}
-                    alt={`${repo.name} preview`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                <a href={repo.homepage || repo.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-[2/1] overflow-hidden bg-[#0A0A0A]" aria-label={`Open ${repo.name}`}>
+                  {/* Real screenshot of the live website — not the GitHub
+                      repository card. Repos without a live URL (or if the
+                      screenshot fails) get a labelled placeholder. */}
+                  <LivePreview
+                    src={repo.homepage ? liveScreenshotUrl(repo.homepage) : undefined}
+                    alt={repo.homepage ? `${repo.name} live website preview` : `${repo.name} project`}
+                    fallbackLabel={repo.name}
+                    fallbackSublabel={repo.homepage ? 'Live preview unavailable' : repo.language || 'Code on GitHub'}
+                    imgClassName="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
+                  {repo.homepage && (
+                    <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#BEF264]">
+                      Live site preview
+                    </span>
+                  )}
                 </a>
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-2">

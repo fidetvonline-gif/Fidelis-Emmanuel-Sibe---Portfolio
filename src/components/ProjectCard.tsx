@@ -1,5 +1,6 @@
 import React from 'react';
 import { Project } from '../data/projects';
+import { LivePreview } from './LivePreview';
 import { ExternalLink, Github, Award, ArrowUpRight, BookOpen, Layers } from 'lucide-react';
 
 interface ProjectCardProps {
@@ -15,12 +16,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
       {/* Top Media & Banner Header */}
       <div>
         <div className="relative aspect-video w-full overflow-hidden bg-[#0A0A0A]">
-          <img
+          <LivePreview
             src={project.image}
             alt={`${project.title} - ${project.category}`}
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] filter grayscale group-hover:grayscale-0"
+            fallbackLabel={project.title}
+            fallbackSublabel={project.liveUrl ? 'Live preview unavailable' : project.category}
+            imgClassName="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] filter grayscale group-hover:grayscale-0"
           />
           
           <div className="absolute inset-0 bg-black/20" />
