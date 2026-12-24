@@ -32,6 +32,7 @@ export interface Project {
   liveUrl?: string | null;
   githubUrl?: string | null;
   featured: boolean;
+  lab?: boolean;
   context: string;
   architecture: ArchitectureNode[];
   technicalDecisions: TechnicalDecision[];
@@ -45,13 +46,11 @@ import fidetvImg from '../assets/screenshots/fidetv.png'; // real screenshot of 
 import gsnImg from '../assets/screenshots/hireflow.png'; // real screenshot of erecruitment.fedpolyukana.edu.ng
 import fedpolyImg from '../assets/screenshots/fedpoly.png'; // real screenshot of fedpolyukana.edu.ng
 import laptopStoreImg from '../assets/screenshots/laptop-store.png'; // real screenshot of live store
-import cryptovestImg from '../assets/screenshots/cryptovest.png'; // real screenshot of cryptovestpro.digital
-import climaterraImg from '../assets/images/climaterra_mockup_1785720095778.jpg';
+const climaterraImg = 'https://opengraph.githubassets.com/1/fidetvonline-gif/-Climaterra-Nexus-Ltd-';
 import apiConsoleImg from '../assets/screenshots/api-console.png'; // real screenshot of live API console
 import phpLoginImg from '../assets/screenshots/php-login.png'; // real screenshot of live PHP login app
 import codextremeIctImg from '../assets/screenshots/codextreme-ict.png'; // real screenshot of codextremeict.vercel.app
 import spicycircleImg from '../assets/screenshots/spicycircle.png'; // real screenshot of spicycircle.fidetv.online
-import codextremeAcademyImg from '../assets/screenshots/codextreme-academy.png'; // real screenshot of codextreme-zeta.vercel.app
 
 export const projectsData: Project[] = [
   {
@@ -119,8 +118,47 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    slug: "fedpoly-ukana-website",
+    slug: "gods-palace",
     number: "02",
+    title: "God's Palace Evangelical Ministry Worldwide",
+    category: "Church Website, Broadcast Sync & Mobile App",
+    shortDescription: "Complete church platform: sermons and gallery auto-sync live from the church Facebook Page, a charity page with video and photo gallery, prayer requests via WhatsApp/email, Google-Form member registration, and an Android app.",
+    problem: "The ministry needed one professional home online where new sermon videos and charity updates appear automatically, members can register, and visitors can request prayer or give — without staff updating the website by hand.",
+    solution: "Built the full website with a live Facebook broadcast feed (newest videos first, charity posts auto-pulled onto the Charity page), leadership profiles, giving with WhatsApp support, and a downloadable Android app.",
+    technologies: ["React", "TypeScript", "Vercel Functions", "Facebook Sync", "Tailwind CSS", "Android App"],
+    outcome: "Live in production at godspalaceevangelicalministryworldwide.org — new Facebook posts land on the site automatically within minutes.",
+    image: "https://opengraph.githubassets.com/1/fidetvonline-gif/God-s-Palace-Evangelical-Ministry-Worldwide",
+    liveUrl: "https://godspalaceevangelicalministryworldwide.org",
+    githubUrl: "https://github.com/fidetvonline-gif/God-s-Palace-Evangelical-Ministry-Worldwide",
+    featured: true,
+    context: "Real client ministry in Akwa Ibom, Nigeria with a Canada church office; designed mobile-first for members on phones.",
+    architecture: [
+      { step: 1, label: "Facebook Page", description: "Church posts sermon videos, photos and charity updates as usual.", iconName: "Video" },
+      { step: 2, label: "Live Sync API", description: "Serverless functions pull the newest posts and serve them newest-first.", iconName: "RefreshCw" },
+      { step: 3, label: "Website", description: "Homepage, Videos and Charity pages update automatically — no manual edits.", iconName: "Globe" },
+      { step: 4, label: "Member Actions", description: "Prayer requests via WhatsApp/email, Google-Form registration, giving and app download.", iconName: "Smartphone" }
+    ],
+    technicalDecisions: [
+      { title: "Auto-sync instead of manual updates", choice: "Live Facebook feed with honest cached fallback", rationale: "Staff already post on Facebook; the website mirrors it so content is never stale." },
+      { title: "Mobile-first everything", choice: "44px tap targets, sticky visit/WhatsApp bar, swipeable galleries", rationale: "Most members visit on phones, often on slow connections." }
+    ],
+    constraintsAndTradeoffs: [
+      { topic: "Third-party feed reliability", constraint: "Facebook can change how public pages are served.", tradeoff: "Honest saved-copy labelling when live sync is unavailable, instead of silently showing old posts as new." }
+    ],
+    lessonsLearned: [
+      "Clients keep a site alive when updating it costs them zero extra work.",
+      "Verify on the real domain — what works in a dev preview can still fail in production."
+    ],
+    metrics: [
+      { label: "Status", value: "Live Production" },
+      { label: "Sync", value: "Facebook to Website, automatic" },
+      { label: "Also shipped", value: "Android app + download page" }
+    ]
+  },
+
+  {
+    slug: "fedpoly-ukana-website",
+    number: "03",
     title: "Federal Polytechnic Ukana Website",
     category: "Institutional Website",
     shortDescription: "Official website for Federal Polytechnic Ukana, featuring institutional information, academic programs, admissions guidance, and campus news.",
@@ -170,10 +208,10 @@ export const projectsData: Project[] = [
   },
   {
     slug: "fide-tv-media",
-    number: "03",
-    title: "FideTV Media Hub",
+    number: "04",
+    title: "FideTV Media Hub & FideSpace",
     category: "Digital Media & Streaming Platform",
-    shortDescription: "FideTV is a premium media hub built for digital storytelling, video streaming, campus news coverage, and creative digital media distribution.",
+    shortDescription: "FideTV is a media platform for live TV, news and digital storytelling — plus FideSpace, where anyone can host meetings and live events online with just a display name.",
     problem: "Independent campus creators and regional media platforms lacked high-performance digital hubs to stream live broadcasts, publish student journalism, and distribute video content efficiently.",
     solution: "Engineered a digital media ecosystem combining fast content delivery, customized media player components, responsive article readers, and community interaction tools.",
     technologies: ["React", "TypeScript", "Next.js", "HLS Streaming", "WordPress REST API", "Tailwind CSS"],
@@ -220,7 +258,7 @@ export const projectsData: Project[] = [
   },
   {
     slug: "hireflow-ng",
-    number: "04",
+    number: "05",
     title: "HireFlow NG",
     category: "Digital Recruitment & HR Platform",
     shortDescription: "A digital recruitment platform modernizing hiring processes across Nigerian institutions with transparent applicant tracking and automated shortlisting.",
@@ -265,7 +303,7 @@ export const projectsData: Project[] = [
   },
   {
     slug: "trusted-laptop-store",
-    number: "05",
+    number: "06",
     title: "AI-Powered Laptop E-Commerce Store",
     category: "E-Commerce & AI Recommendation System",
     shortDescription: "A trusted online laptop store featuring rich catalog filters, side-by-side spec comparison, checkout flow, order tracking, and an interactive AI Laptop Advisor.",
@@ -309,50 +347,6 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    slug: "cryptovest-pro",
-    number: "06",
-    title: "CryptoVest Pro Platform",
-    category: "Fintech & Portfolio Tracker",
-    shortDescription: "A crypto platform offering short-term investments, consulting services, and real-time portfolio tracking for digital entrepreneurs.",
-    problem: "Digital investors and crypto traders need clean, straightforward interfaces to view asset trends, investment returns, and advisory services without clutter.",
-    solution: "Engineered CryptoVest Pro with a modern financial dashboard, real-time crypto price tracking, investment tier calculators, and consulting booking workflows.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Financial Charts", "Vercel"],
-    outcome: "Delivered a high-performance crypto fintech platform designed for clear financial data visualization and client consulting engagement.",
-    image: cryptovestImg,
-    liveUrl: "https://cryptovestpro.digital",
-    githubUrl: "https://github.com/fidetvonline-gif/CryptoVest-Pro",
-    featured: false,
-    context: "Created as a fintech product interface demonstrating clean dark-mode financial analytics and portfolio tracking.",
-    architecture: [
-      { step: 1, label: "Dashboard", description: "Real-time portfolio metrics, active asset balances, and gain/loss analytics.", iconName: "TrendingUp" },
-      { step: 2, label: "Investment Tiers", description: "Interactive return calculator evaluating short-term investment plans.", iconName: "DollarSign" },
-      { step: 3, label: "Consulting Hub", description: "Direct advisory booking portal connecting clients with financial consultants.", iconName: "Calendar" }
-    ],
-    technicalDecisions: [
-      {
-        title: "Dark High-Contrast Financial Design",
-        choice: "Monochrome dark palette with accent green chart lines",
-        rationale: "Provides visual clarity for tracking market data and financial charts during extended sessions."
-      }
-    ],
-    constraintsAndTradeoffs: [
-      {
-        topic: "Market Volatility Representation",
-        constraint: "Displaying dynamic ticker updates smoothly.",
-        tradeoff: "Used debounced state updates to prevent UI stutter during frequent price changes."
-      }
-    ],
-    lessonsLearned: [
-      "Fintech interfaces must prioritize data clarity and trust indicators above decorative elements.",
-      "Clear investment tier calculators significantly increase user engagement."
-    ],
-    metrics: [
-      { label: "Platform", value: "crypto-vest-pro.vercel.app" },
-      { label: "UI Archetype", value: "Dark Mode Fintech" },
-      { label: "Status", value: "Live Production" }
-    ]
-  },
-  {
     slug: "climaterra-nexus",
     number: "07",
     title: "Climaterra Nexus Corporate Website",
@@ -363,9 +357,9 @@ export const projectsData: Project[] = [
     technologies: ["React", "TypeScript", "Tailwind CSS", "GitHub"],
     outcome: "Established a professional corporate digital footprint for Climaterra Nexus Ltd.",
     image: climaterraImg,
-    liveUrl: null,
+    liveUrl: "https://www.climaterranexus.org",
     githubUrl: "https://github.com/fidetvonline-gif/-Climaterra-Nexus-Ltd-",
-    featured: false,
+    featured: true,
     context: "Developed as a corporate web presentation for an environmental action company.",
     architecture: [
       { step: 1, label: "Corporate Landing", description: "High-impact presentation of sustainability services and company mission.", iconName: "Globe" },
@@ -397,6 +391,7 @@ export const projectsData: Project[] = [
   },
   {
     slug: "array-sorting-api",
+    lab: true,
     number: "08",
     title: "PHP Array Manipulation API & Test Console",
     category: "Backend API & Utility Tool",
@@ -440,6 +435,7 @@ export const projectsData: Project[] = [
   },
   {
     slug: "php-session-login",
+    lab: true,
     number: "09",
     title: "PHP Session Login Simulation System",
     category: "Authentication & Security Tool",
@@ -484,7 +480,7 @@ export const projectsData: Project[] = [
   {
     slug: "codextreme-ict",
     number: "10",
-    title: "CodeXtreme ICT Platform",
+    title: "CodeXtreme ICT Academy",
     category: "EdTech & Tech Training Platform",
     shortDescription: "Interactive ICT academy platform providing software development courses, digital skills training, and student project showcases.",
     problem: "Tech students and aspiring developers in Nigeria need accessible, structured learning paths and practical project guidance.",
@@ -545,36 +541,4 @@ export const projectsData: Project[] = [
       { label: "Live Domain", value: "spicycircle.fidetv.online" }
     ]
   },
-  {
-    slug: "codextreme-academy",
-    number: "12",
-    title: "CodeXtreme Tech Academy",
-    category: "Developer Training & Tech Academy",
-    shortDescription: "Digital portal for CodeXtreme Tech Academy offering intensive coding bootcamps, practical coding tracks, and student portfolios.",
-    problem: "Practical coding bootcamps require modern web hubs to present course catalogs, mentor profiles, and enrollment workflows.",
-    solution: "Designed and built CodeXtreme Tech Academy portal showcasing intensive bootcamps, student achievements, and application forms.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
-    outcome: "Successfully launched the digital portal for CodeXtreme Tech Academy.",
-    image: codextremeAcademyImg,
-    liveUrl: "https://codextreme-zeta.vercel.app",
-    githubUrl: "https://github.com/fidetvonline-gif/codextreme",
-    featured: false,
-    context: "Tech training platform for developer bootcamps.",
-    architecture: [
-      { step: 1, label: "Bootcamp Catalog", description: "Interactive breakdown of Web Development, Mobile Dev, and AI tracks.", iconName: "GraduationCap" },
-      { step: 2, label: "Enrollment Form", description: "Direct application workflow for prospective tech students.", iconName: "FileText" }
-    ],
-    technicalDecisions: [
-      {
-        title: "Responsive Tech Catalog",
-        choice: "Mobile-first grid layout with Tailwind CSS",
-        rationale: "Ensures seamless browsing for mobile users looking for tech courses."
-      }
-    ],
-    constraintsAndTradeoffs: [],
-    lessonsLearned: ["Clear course prerequisites help students choose the right learning path."],
-    metrics: [
-      { label: "Live Site", value: "codextreme-zeta.vercel.app" }
-    ]
-  }
 ];

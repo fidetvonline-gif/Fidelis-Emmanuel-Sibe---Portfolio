@@ -46,7 +46,7 @@ export const experienceData: ExperienceItem[] = [
     description: "Higher National Diploma coursework in Computer Science, software engineering principles, algorithms, database systems, and computer architecture.",
     technologies: ["Computer Science", "Database Systems", "Software Architecture", "Algorithms", "Web Technologies"],
     highlights: [
-      "Built academic project concepts including the FedPoly Ukana Student Platform.",
+      "Built the Federal Polytechnic Ukana institutional website.",
       "Applied computer science theory to practical web product development."
     ]
   }
