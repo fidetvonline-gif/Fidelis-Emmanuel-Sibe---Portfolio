@@ -2,6 +2,16 @@ import React from 'react';
 import { ArrowUp, Github, Linkedin, Twitter, Mail, Phone, MessageCircle } from 'lucide-react';
 import { siteData } from '../data/site';
 
+const ourApps: { name: string; href: string; current?: boolean }[] = [
+  { name: 'FideTV', href: 'https://fidetv.online' },
+  { name: 'Attendix', href: 'https://attendixv2.fidetv.online' },
+  { name: 'UKADA', href: 'https://ukada.fidetv.online' },
+  { name: 'SpicyCircle', href: 'https://spicycircle.fidetv.online' },
+  { name: 'WhatsApp Manager', href: 'https://whatsapp.fidetv.online' },
+  { name: 'Style Hub', href: 'https://fashionstore.fidetv.online' },
+  { name: 'Portfolio', href: 'https://fidelissibe.fidetv.online', current: true },
+];
+
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
@@ -34,6 +44,7 @@ export const Footer: React.FC = () => {
             <a href="#skills" className="hover:text-[#BEF264] transition-colors">Skills</a>
             <a href="#experience" className="hover:text-[#BEF264] transition-colors">Experience</a>
             <a href="#contact" className="hover:text-[#BEF264] transition-colors">Contact</a>
+            <a href="https://fidetv.online/apps" className="hover:text-[#BEF264] transition-colors">Our Apps</a>
           </nav>
 
           {/* Social Icons & Back to top */}
@@ -95,6 +106,26 @@ export const Footer: React.FC = () => {
           </div>
 
         </div>
+
+        {/* Our Apps switcher */}
+        <nav
+          aria-label="Our Apps"
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-8 border-b border-[#262626] font-mono text-[10px] uppercase tracking-wider text-[#666]"
+        >
+          <a href="https://fidetv.online/apps" className="text-[#888] hover:text-[#BEF264] transition-colors">
+            Our Apps
+          </a>
+          {ourApps.map((app) => (
+            <a
+              key={app.name}
+              href={app.href}
+              aria-current={app.current ? 'page' : undefined}
+              className={app.current ? 'text-white' : 'hover:text-[#BEF264] transition-colors'}
+            >
+              {app.name}
+            </a>
+          ))}
+        </nav>
 
         {/* Copyright & Disclaimer */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[#666] font-mono text-[10px] uppercase tracking-wider">
