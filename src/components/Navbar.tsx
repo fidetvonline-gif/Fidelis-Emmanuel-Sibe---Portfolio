@@ -21,6 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAssistant, onOpenResume 
 
   const navLinks = [
     { name: 'About', href: '#about' },
+    { name: 'Book', href: '#book' },
     { name: 'Services', href: '#services' },
     { name: 'Work', href: '#projects' },
     { name: 'Skills', href: '#skills' },

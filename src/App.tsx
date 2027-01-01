@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
+import { BookSection } from './components/BookSection';
 import { SkillsGrid } from './components/SkillsGrid';
 import { ProjectGrid } from './components/ProjectGrid';
 import { Services } from './components/Services';
@@ -76,6 +77,9 @@ export default function App() {
 
         {/* 3. About Section */}
         <About />
+
+        {/* Book — How to Earn with AI in 2027 */}
+        <BookSection />
 
         {/* 4. Services */}
         <Services />
